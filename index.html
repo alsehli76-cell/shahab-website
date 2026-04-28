@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مؤسسة شهب المسار | وساطة شحن وحلول لوجستية</title>
+  <meta name="description" content="مؤسسة شهب المسار تقدم حلول وساطة الشحن والخدمات اللوجستية داخل المملكة وخارجها، بربط ذكي بين العملاء وشركات النقل المناسبة.">
+  <style>
+    :root {
+      --bg: #08111f;
+      --bg2: #101c2f;
+      --gold: #d9a441;
+      --gold2: #f3c86a;
+      --text: #f7f7f7;
+      --muted: #b9c1ce;
+      --card: rgba(255,255,255,0.07);
+      --line: rgba(255,255,255,0.12);
+      --white: #ffffff;
+      --green: #25d366;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Tahoma", "Arial", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,17,31,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: auto;
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold), #8b5c12);
+      display: grid;
+      place-items: center;
+      color: #08111f;
+      font-size: 24px;
+      font-weight: 900;
+      box-shadow: 0 10px 30px rgba(217,164,65,.3);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: var(--gold2); }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold2), var(--gold));
+      color: #07101d;
+      box-shadow: 0 15px 35px rgba(217,164,65,.25);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 1px solid var(--line);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold2);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top left, rgba(217,164,65,.22), transparent 32%),
+        linear-gradient(135deg, #08111f 0%, #111f36 55%, #07101d 100%);
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: auto;
+      padding: 92px 22px 80px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .tag {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      background: rgba(217,164,65,.12);
+      border: 1px solid rgba(217,164,65,.35);
+      color: var(--gold2);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 5vw, 62px);
+      line-height: 1.25;
+      margin: 0 0 20px;
+      letter-spacing: -1px;
+    }
+
+    h1 span { color: var(--gold2); }
+
+    .hero p {
+      font-size: 19px;
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 0 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.28);
+    }
+
+    .route-box {
+      background: rgba(255,255,255,.06);
+      border-radius: 22px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    .route-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .route-row:last-child { border-bottom: 0; }
+
+    .label { color: var(--muted); font-size: 13px; }
+    .value { color: var(--white); font-weight: 800; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      text-align: center;
+      background: rgba(217,164,65,.1);
+      border: 1px solid rgba(217,164,65,.2);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--gold2);
+      font-size: 22px;
+    }
+
+    .section {
+      max-width: 1180px;
+      margin: auto;
+      padding: 80px 22px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      margin: 0 0 12px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 760px;
+      margin: auto;
+      font-size: 17px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 26px;
+      transition: .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(217,164,65,.55);
+      background: rgba(255,255,255,.09);
+    }
+
+    .icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: rgba(217,164,65,.14);
+      display: grid;
+      place-items: center;
+      color: var(--gold2);
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 21px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .about-box {
+      background: linear-gradient(135deg, rgba(217,164,65,.18), rgba(255,255,255,.05));
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 34px;
+    }
+
+    .about-box h2 {
+      font-size: 38px;
+      margin: 0 0 16px;
+    }
+
+    .about-box p, .about-list li {
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .about-list {
+      padding: 0 20px 0 0;
+      margin: 18px 0 0;
+    }
+
+    .steps {
+      counter-reset: step;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      background: #0d192c;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      position: relative;
+    }
+
+    .step:before {
+      counter-increment: step;
+      content: counter(step);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--gold);
+      color: #08111f;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .industries {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      padding: 10px 18px;
+      border-radius: 999px;
+    }
+
+    .cta {
+      margin: 60px 22px 0;
+      background: linear-gradient(135deg, var(--gold2), var(--gold));
+      color: #07101d;
+      border-radius: 30px;
+      padding: 44px 24px;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: 36px;
+      margin: 0 0 10px;
+    }
+
+    .cta p {
+      margin: 0 auto 24px;
+      max-width: 780px;
+      color: rgba(7,16,29,.78);
+      font-weight: 600;
+    }
+
+    .cta .btn {
+      background: #07101d;
+      color: white;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .contact-info {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 30px;
+    }
+
+    .contact-item {
+      border-bottom: 1px solid var(--line);
+      padding: 14px 0;
+    }
+
+    .contact-item:last-child { border-bottom: 0; }
+
+    form {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 30px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--white);
+      font-family: inherit;
+      outline: none;
+    }
+
+    input::placeholder, textarea::placeholder { color: #98a3b4; }
+    select option { color: #111; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: #060d18;
+      padding: 26px 22px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .whatsapp {
+      position: fixed;
+      left: 22px;
+      bottom: 22px;
+      z-index: 99;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--green);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 28px;
+      box-shadow: 0 12px 30px rgba(37,211,102,.35);
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner, .about, .contact { grid-template-columns: 1fr; }
+      .grid-3, .steps { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .grid-3, .steps, .stats { grid-template-columns: 1fr; }
+      .hero-inner { padding-top: 58px; }
+      .hero-actions { flex-direction: column; }
+      .btn { text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <div class="logo">ش</div>
+        <div>
+          <div>مؤسسة شهب المسار</div>
+          <small style="color: var(--muted);">وساطة شحن وحلول لوجستية</small>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#services">خدماتنا</a>
+        <a href="#about">من نحن</a>
+        <a href="#process">آلية العمل</a>
+        <a href="#contact">تواصل معنا</a>
+      </div>
+
+      <a class="btn btn-primary" href="#contact">اطلب عرض سعر</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="tag">🚚 ربط ذكي بين العملاء وشركات النقل</div>
+        <h1>نقود شحناتك عبر <span>المسار الأسرع</span> والأكثر موثوقية</h1>
+        <p>
+          في مؤسسة شهب المسار نعمل كوسيط لوجستي محترف يساعد الشركات والتجار على اختيار حلول النقل المناسبة،
+          ومتابعة الشحنات، وتقليل التعقيد التشغيلي من نقطة الاستلام حتى التسليم.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">ابدأ طلب الشحن</a>
+          <a class="btn btn-outline" href="#services">استعرض الخدمات</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="route-box">
+          <div class="route-row">
+            <div>
+              <div class="label">نوع الخدمة</div>
+              <div class="value">وساطة شحن بري</div>
+            </div>
+            <div>
+              <div class="label">الحالة</div>
+              <div class="value" style="color: var(--gold2);">قيد التنسيق</div>
+            </div>
+          </div>
+
+          <div class="route-row">
+            <div>
+              <div class="label">نقطة الانطلاق</div>
+              <div class="value">جدة</div>
+            </div>
+            <div>
+              <div class="label">الوجهة</div>
+              <div class="value">الرياض</div>
+            </div>
+          </div>
+
+          <div class="route-row">
+            <div>
+              <div class="label">نوع الحمولة</div>
+              <div class="value">بضائع تجارية</div>
+            </div>
+            <div>
+              <div class="label">الأولوية</div>
+              <div class="value">تسليم آمن</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong>24/7</strong><span>متابعة</span></div>
+          <div class="stat"><strong>مرن</strong><span>حلول نقل</span></div>
+          <div class="stat"><strong>موثوق</strong><span>شركاء نقل</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="services">
+    <div class="section-title">
+      <h2>خدماتنا اللوجستية</h2>
+      <p>
+        نقدم خدمات وساطة شحن مصممة لتسهيل عملية النقل على الشركات، وتقليل الوقت الضائع في البحث والمقارنة والمتابعة.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon">🚛</div>
+        <h3>وساطة الشحن البري</h3>
+        <p>تنسيق نقل البضائع داخل مدن المملكة عبر ربط العميل بناقلين مناسبين حسب نوع الحمولة والوجهة.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📦</div>
+        <h3>إدارة طلبات النقل</h3>
+        <p>استلام تفاصيل الشحنة، تحليل متطلبات النقل، وترشيح أفضل خيار من حيث السعر والوقت والموثوقية.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🧾</div>
+        <h3>تنسيق العروض والأسعار</h3>
+        <p>مساعدة العميل في الحصول على عروض مناسبة ومقارنة الخيارات قبل اعتماد عملية النقل.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📍</div>
+        <h3>متابعة الشحنات</h3>
+        <p>متابعة حالة الشحنة مع الناقل وتحديث العميل بالمستجدات حتى الوصول والتسليم.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🏗️</div>
+        <h3>نقل تجاري ومشاريع</h3>
+        <p>خدمات مناسبة للمقاولين، الموردين، المصانع، المتاجر، والمشاريع التي تحتاج تنسيق نقل متكرر.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🤝</div>
+        <h3>بناء شبكة ناقلين</h3>
+        <p>توسيع خيارات النقل عبر التعاون مع مزودي خدمات موثوقين لتغطية مسارات متعددة داخل المملكة.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="about">
+      <div class="about-box">
+        <h2>من نحن</h2>
+        <p>
+          مؤسسة شهب المسار هي مؤسسة سعودية متخصصة في وساطة الشحن والخدمات اللوجستية، تأسست لخدمة قطاع الأعمال
+          الذي يحتاج إلى حلول نقل عملية، واضحة، وسريعة دون الدخول في تفاصيل تشغيلية معقدة.
+        </p>
+        <p>
+          نؤمن أن الوسيط اللوجستي الناجح لا يبيع مجرد خدمة نقل، بل يختصر على العميل الوقت، ويقلل المخاطر،
+          ويجعل قرار الشحن أكثر وضوحًا وثقة.
+        </p>
+      </div>
+
+      <div>
+        <div class="section-title" style="text-align:right; margin-bottom:18px;">
+          <h2>لماذا شهب المسار؟</h2>
+        </div>
+        <ul class="about-list">
+          <li>اختيار الناقل المناسب حسب نوع البضاعة والوجهة والوقت المطلوب.</li>
+          <li>تجربة تواصل واضحة من بداية الطلب حتى تسليم الشحنة.</li>
+          <li>حلول مرنة للشركات الصغيرة والمتوسطة والموردين والمقاولين.</li>
+          <li>تقليل الجهد الإداري في البحث عن ناقلين ومقارنة الأسعار.</li>
+          <li>تركيز على الموثوقية والالتزام وجودة المتابعة.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process">
+    <div class="section-title">
+      <h2>كيف نعمل؟</h2>
+      <p>خطوات بسيطة تجعل طلب الشحن أكثر تنظيمًا ووضوحًا.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <h3>استلام الطلب</h3>
+        <p>يرسل العميل بيانات الشحنة، الموقع، الوجهة، نوع الحمولة، والوقت المطلوب.</p>
+      </div>
+
+      <div class="step">
+        <h3>تحليل المتطلبات</h3>
+        <p>نراجع تفاصيل الشحنة ونحدد نوع النقل والناقل المناسب.</p>
+      </div>
+
+      <div class="step">
+        <h3>تنسيق العرض</h3>
+        <p>نقارن الخيارات ونقدم للعميل حلًا مناسبًا من حيث التكلفة والوقت.</p>
+      </div>
+
+      <div class="step">
+        <h3>المتابعة والتسليم</h3>
+        <p>نتابع مع الناقل ونبقي العميل على اطلاع حتى اكتمال عملية التسليم.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>القطاعات التي نخدمها</h2>
+      <p>نخدم قطاعات متنوعة تحتاج إلى نقل مستمر أو موسمي أو حسب الطلب.</p>
+    </div>
+
+    <div class="industries">
+      <span class="pill">التجارة والتوزيع</span>
+      <span class="pill">المقاولات والمشاريع</span>
+      <span class="pill">المصانع والموردون</span>
+      <span class="pill">المتاجر الإلكترونية</span>
+      <span class="pill">مواد البناء</span>
+      <span class="pill">المستودعات</span>
+      <span class="pill">الشركات الصغيرة والمتوسطة</span>
+    </div>
+
+    <div class="cta">
+      <h2>لديك شحنة وتبحث عن حل مناسب؟</h2>
+      <p>
+        أرسل تفاصيل الشحنة الآن، وسنساعدك في اختيار المسار والناقل المناسبين بطريقة واضحة واحترافية.
+      </p>
+      <a class="btn" href="#contact">تواصل معنا الآن</a>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="section-title">
+      <h2>تواصل معنا</h2>
+      <p>أرسل بيانات الشحنة وسيتواصل معك فريق شهب المسار لتقديم الحل الأنسب.</p>
+    </div>
+
+    <div class="contact">
+      <div class="contact-info">
+        <h3>بيانات التواصل</h3>
+        <div class="contact-item">
+          <div class="label">اسم المؤسسة</div>
+          <div class="value">مؤسسة شهب المسار</div>
+        </div>
+        <div class="contact-item">
+          <div class="label">الخدمة</div>
+          <div class="value">وساطة شحن وخدمات لوجستية</div>
+        </div>
+        <div class="contact-item">
+          <div class="label">نطاق العمل</div>
+          <div class="value">داخل المملكة العربية السعودية</div>
+        </div>
+        <div class="contact-item">
+          <div class="label">رقم الجوال / واتساب</div>
+          <div class="value">058 372 0799</div>
+        </div>
+        <div class="contact-item">
+          <div class="label">البريد الإلكتروني</div>
+          <div class="value">info@shahab-almasar.com</div>
+        </div>
+      </div>
+
+      <form id="whatsappForm">
+        <input id="fullName" type="text" placeholder="الاسم الكامل" required />
+        <input id="phoneNumber" type="tel" placeholder="رقم الجوال" required />
+        <select id="serviceType" required>
+          <option value="">نوع الخدمة المطلوبة</option>
+          <option>شحن بري داخل المملكة</option>
+          <option>نقل تجاري</option>
+          <option>نقل لمشروع أو مقاولات</option>
+          <option>طلب عرض سعر</option>
+        </select>
+        <input id="pickupCity" type="text" placeholder="مدينة الاستلام" required />
+        <input id="deliveryCity" type="text" placeholder="مدينة التسليم" required />
+        <textarea id="shipmentDetails" rows="5" placeholder="اكتب تفاصيل الشحنة: النوع، الوزن، الأبعاد، الموعد المطلوب" required></textarea>
+        <button class="btn btn-primary" type="submit">إرسال الطلب عبر واتساب</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 مؤسسة شهب المسار. جميع الحقوق محفوظة. | وساطة شحن وحلول لوجستية
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/966583720799" aria-label="WhatsApp">☏</a>
+
+  <script>
+    document.getElementById("whatsappForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const phoneNumber = document.getElementById("phoneNumber").value.trim();
+      const serviceType = document.getElementById("serviceType").value.trim();
+      const pickupCity = document.getElementById("pickupCity").value.trim();
+      const deliveryCity = document.getElementById("deliveryCity").value.trim();
+      const shipmentDetails = document.getElementById("shipmentDetails").value.trim();
+
+      const message =
+        "طلب شحن جديد - مؤسسة شهب المسار%0A%0A" +
+        "الاسم: " + encodeURIComponent(fullName) + "%0A" +
+        "رقم الجوال: " + encodeURIComponent(phoneNumber) + "%0A" +
+        "نوع الخدمة: " + encodeURIComponent(serviceType) + "%0A" +
+        "مدينة الاستلام: " + encodeURIComponent(pickupCity) + "%0A" +
+        "مدينة التسليم: " + encodeURIComponent(deliveryCity) + "%0A" +
+        "تفاصيل الشحنة: " + encodeURIComponent(shipmentDetails);
+
+      const whatsappNumber = "966583720799";
+      window.open("https://wa.me/" + whatsappNumber + "?text=" + message, "_blank");
+    });
+  </script>
+
+</body>
+</html>
